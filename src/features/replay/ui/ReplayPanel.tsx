@@ -2,6 +2,7 @@ import { History, Pause, Play, Rewind } from 'lucide-react';
 import type { Voyage } from '../../../shared/document';
 import { round } from '../../../shared/geometry';
 import { formatTime } from '../../../shared/time';
+import { ContamSettlement } from '../../contamination';
 import { sampleVoyage } from '../lib/sample';
 import { startTime, endTime } from '../model/playback';
 import { FlightEvents } from './FlightEvents';
@@ -33,6 +34,7 @@ export function ReplayPanel({ voyage, cursor, playing, locked, onSeek, onPlay }:
         <input disabled={locked} type="range" min={startTime(voyage)} max={endTime(voyage)} step="any" value={time}
           aria-label="回放进度" onChange={event => onSeek(event.currentTarget.valueAsNumber)} />
         <div className="replay-stats"><span>燃料 <strong>{round(sample.fuel)} u</strong></span><span>船重 <strong>{round(sample.mass)} t</strong></span></div>
+        <ContamSettlement voyage={voyage} />
         <fieldset disabled={locked}><FlightEvents events={voyage.events} time={time} onSeek={onSeek} /></fieldset>
       </> : <p className="empty">完成首趟航程后可回看航迹与点火记录。</p>}
     </div>

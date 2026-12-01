@@ -8,9 +8,19 @@ export function makeBurns(order: ActiveOrder, plan: FlightPlan, time: number): B
   const source = portState(order.origin, launch);
   const target = portState(order.target, approach);
   const transfer = add(scale(sub(target.position, source.position), 1 / plan.coast), plan.correction);
-  const initial = { time: launch, delta: sub(transfer, source.velocity), label: '转移点火' };
+  const initial = {
+    time: launch,
+    delta: sub(transfer, source.velocity),
+    label: '转移点火',
+    position: source.position,
+  };
   if (!plan.guidedBrake) return [initial];
-  return [initial, { time: approach, delta: sub(target.velocity, transfer), label: '交会制动' }];
+  return [initial, {
+    time: approach,
+    delta: sub(target.velocity, transfer),
+    label: '交会制动',
+    position: add(target.position, scale(plan.correction, plan.coast)),
+  }];
 }
 
 export const fuelFor = (burn: Burn, mass: number) => length(burn.delta) * mass * .29;

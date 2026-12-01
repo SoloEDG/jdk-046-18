@@ -20,7 +20,7 @@ export function OrdersPanel({ active, port, locked, last, onAccept, onCancel }: 
       {active ? <CurrentOrder order={active} onCancel={locked ? undefined : onCancel} /> :
         CONTRACTS.filter(item => item.origin === port).map(item =>
           <OrderCard key={item.id} contract={item} onAccept={() => onAccept(item)} />)}
-      {last && <div className="last-result">上一航程 <strong>{RESULT_LABEL[last]}</strong></div>}
+      {last && <div className={'last-result last-' + last}>上一航程 <strong>{RESULT_LABEL[last]}</strong></div>}
     </div>
   </section>;
 }

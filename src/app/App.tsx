@@ -1,6 +1,7 @@
 import { Fuel, Orbit, RotateCcw } from 'lucide-react';
 import { round } from '../shared/geometry';
 import { CargoPanel } from '../features/cargo';
+import { ContaminationPanel } from '../features/contamination';
 import { FUEL_CAPACITY, PlanPanel } from '../features/maneuvers';
 import { OrbitPanel, port, portState } from '../features/orbits';
 import { OrdersPanel } from '../features/orders';
@@ -18,6 +19,7 @@ export function App() {
   };
   const trail = voyage ? [...voyage.frames.filter(point => point.time < time), frame] : (forecast?.frames ?? []);
   const state = flight ? '航行中' : reviewing ? '航程回放' : '停泊中';
+  const contamination = voyage?.contamination ?? forecast?.contamination ?? null;
   return <main className="workspace">
     <header className="top">
       <div className="brand"><Orbit size={30} /><div><span>ORBITAL FREIGHT</span><h1>远星邮航</h1></div></div>
@@ -32,7 +34,10 @@ export function App() {
     <div className="grid">
       <div className="column">
         <OrbitPanel mode={state} time={time} target={voyage?.order.target ?? session.order?.target ?? null}
-          ship={frame} trail={trail} forecast={!voyage} />
+          ship={frame} trail={trail} forecast={!voyage}
+          contamination={contamination} contamProjected={!voyage} />
+        <ContaminationPanel order={session.order} plan={session.plan} forecast={forecast}
+          locked={Boolean(flight)} onApply={game.applyArrangement} onDrillReplay={game.drillReplay} />
         <PlanPanel order={session.order} plan={session.plan} forecast={forecast} locked={Boolean(flight)}
           onPlan={game.plan} onSuggest={game.suggest} onLaunch={game.launch} />
       </div>
